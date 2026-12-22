@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BS – HASHAN RANASINGHE | A/L Business Studies LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0a2540',
+            royal: '#1d4ed8',
+            ice: '#eff6ff',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .hero-grad { background: linear-gradient(135deg, #0a2540 0%, #1e3a8a 55%, #1d4ed8 100%); }
+    .btn-grad { background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%); }
+    .btn-grad:hover { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); }
+  </style>
+</head>
+<body class="bg-ice text-slate-900 min-h-screen flex flex-col">
+  <!-- Top Notice: Honest architecture disclosure -->
+  <div class="bg-amber-50 border-b border-amber-200 text-amber-950 text-xs px-4 py-2 text-center">
+    <strong>GitHub Single-File Build:</strong> UI &amp; workflows are interactive via browser <code>localStorage</code>. For real RLS, private receipts, and server-side access control, connect the Supabase/API hooks alongside <code>supabase/schema.sql</code>.
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-blue-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button onclick="switchView('home')" class="flex items-center gap-3 text-left">
+        <div class="w-10 h-10 rounded-xl hero-grad text-white font-bold flex items-center justify-center shadow">BS</div>
+        <div>
+          <div class="font-extrabold text-navy tracking-tight text-sm sm:text-base leading-none">BS – HASHAN RANASINGHE</div>
+          <div class="text-[11px] font-semibold text-royal tracking-wider mt-0.5">BUSINESS STUDIES • A/L SRI LANKA</div>
+        </div>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <button onclick="switchView('home')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 text-navy">Home</button>
+        <button onclick="switchView('register')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 text-navy">Register</button>
+        <button onclick="switchView('login')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 text-navy">Student Login</button>
+        <button onclick="switchView('student')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 text-navy">Student LMS</button>
+        <button onclick="switchView('admin-login')" class="nav-btn px-3 py-2 rounded-lg hover:bg-blue-50 text-navy">Admin</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span id="sessionBadge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-navy">Guest</span>
+        <button onclick="switchView('register')" class="btn-grad text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm">Enroll Now</button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-blue-200 text-navy" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-blue-100 bg-white px-4 py-3 space-y-1 text-sm">
+      <button onclick="switchView('home')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-blue-50">Home</button>
+      <button onclick="switchView('register')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-blue-50">Student Registration</button>
+      <button onclick="switchView('login')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-blue-50">Student Login</button>
+      <button onclick="switchView('student')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-blue-50">Student Dashboard</button>
+      <button onclick="switchView('admin-login')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-blue-50">Admin Portal</button>
+    </div>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-white text-sm px-4 py-3 rounded-xl shadow-xl border border-blue-400/30"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- 1. HOMEPAGE -->
+    <section id="view-home" class="space-y-8">
+      <div class="hero-grad rounded-3xl text-white p-7 sm:p-12 shadow-xl grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-semibold tracking-wide">
+            2027 • 2028 • 2029 A/L Cohorts • Online &amp; Physical
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">BS – HASHAN RANASINGHE</h1>
+          <p class="text-blue-100 font-semibold tracking-widest text-sm sm:text-base">ADVANCED LEVEL BUSINESS STUDIES</p>
+          <p class="text-lg sm:text-xl text-white/95 font-medium">Learn Smart. Think Business. Achieve Excellence.</p>
+          <p class="text-sm text-blue-100/90 max-w-2xl">
+            Structured theory, exam-focused revision, Tute PDFs, and written paper marking for Online students and Physical batches at <strong>Gurukula</strong>, <strong>Ruwana</strong>, and <strong>Centrium</strong>.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchView('register')" class="bg-white text-navy font-bold px-5 py-3 rounded-xl shadow hover:bg-blue-50">Student Registration</button>
+            <button onclick="switchView('login')" class="bg-white/15 border border-white/30 text-white font-semibold px-5 py-3 rounded-xl hover:bg-white/25">Student Login</button>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 shadow-lg space-y-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-royal">Class Pathways</div>
+          <div class="p-4 rounded-xl bg-ice border border-blue-100">
+            <div class="font-bold text-navy">Online Class</div>
+            <div class="text-xs text-slate-600 mt-1">Live/recorded access, Monthly Packs, Lesson Packs, digital Tutes &amp; paper uploads.</div>
+          </div>
+          <div class="p-4 rounded-xl bg-ice border border-blue-100">
+            <div class="font-bold text-navy">Physical Class</div>
+            <div class="text-xs text-slate-600 mt-1">Gurukula • Ruwana • Centrium — synced with your student ID and resources.</div>
+          </div>
+          <div class="text-xs text-slate-500">සිංහල සහ ඉංග්‍රීසි මාධ්‍ය සහාය • Instructions &amp; notifications included.</div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl p-6 border border-blue-100 shadow-sm">
+          <div class="text-royal font-bold text-sm">Monthly Packs (Jan–Dec)</div>
+          <p class="text-sm text-slate-600 mt-2">Upload bank receipts, track Pending/Approved/Rejected status, and unlock monthly recordings automatically after approval.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-blue-100 shadow-sm">
+          <div class="text-royal font-bold text-sm">Unit &amp; Revision Lesson Packs</div>
+          <p class="text-sm text-slate-600 mt-2">Targeted packs including Unit 01–04, MCQ Revision, Special Revision, and Final Revision bundles.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-blue-100 shadow-sm">
+          <div class="text-royal font-bold text-sm">Written Papers &amp; Marking</div>
+          <p class="text-sm text-slate-600 mt-2">Submit multi-image or PDF answer sheets and view marks, comments, and resubmission requests privately.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. REGISTRATION (ONLINE & PHYSICAL) -->
+    <section id="view-register" class="hidden max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-blue-100 shadow-sm space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-navy">Student Registration</h2>
+        <p class="text-sm text-slate-600 mt-1">ශිෂ්‍ය ලියාපදිංචිය — Select your class mode, A/L year, and complete your details.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        <button type="button" id="mode-online" onclick="setRegMode('online')" class="p-4 rounded-2xl border-2 border-royal bg-blue-50 text-left">
+          <div class="font-bold text-navy">1. ONLINE CLASS</div>
+          <div class="text-xs text-slate-600">Full guardian &amp; contact details required</div>
+        </button>
+        <button type="button" id="mode-physical" onclick="setRegMode('physical')" class="p-4 rounded-2xl border-2 border-slate-200 bg-white text-left">
+          <div class="font-bold text-navy">2. PHYSICAL CLASS</div>
+          <div class="text-xs text-slate-600">Gurukula, Ruwana, or Centrium</div>
+        </button>
+      </div>
+
+      <form id="regForm" onsubmit="handleRegister(event)" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">A/L Year</label>
+            <select id="regYear" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+            </select>
+          </div>
+          <div id="instituteWrap" class="hidden">
+            <label class="block text-xs font-bold text-navy mb-1">Institute</label>
+            <select id="regInstitute" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+              <option value="Gurukula">Gurukula</option>
+              <option value="Ruwana">Ruwana</option>
+              <option value="Centrium">Centrium</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">Student Full Name *</label>
+            <input id="regName" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="e.g., Kasun Perera" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">WhatsApp Number *</label>
+            <input id="regWhatsapp" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="0771234567" />
+          </div>
+        </div>
+
+        <div id="onlineFields" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-navy mb-1">Parent / Guardian Full Name *</label>
+              <input id="regParent" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-navy mb-1">Second Telephone Number *</label>
+              <input id="regPhone2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">Home Address *</label>
+            <input id="regAddress" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">Password (5 characters) *</label>
+            <input id="regPass" type="password" minlength="5" maxlength="5" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="•••••" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">Confirm Password *</label>
+            <input id="regPass2" type="password" minlength="5" maxlength="5" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="•••••" />
+          </div>
+        </div>
+
+        <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
+          Security notice: 5-character passwords are short and less secure. In production, enforce hashing (bcrypt/Argon2), rate limiting, and Supabase Auth.
+        </p>
+
+        <button type="submit" class="btn-grad text-white font-bold px-6 py-3 rounded-xl shadow">Complete Registration</button>
+      </form>
+      <div id="regResult" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm"></div>
+    </section>
+
+    <!-- 3. STUDENT LOGIN -->
+    <section id="view-login" class="hidden max-w-md mx-auto bg-white rounded-3xl p-7 border border-blue-100 shadow-sm space-y-5">
+      <div>
+        <h2 class="text-2xl font-extrabold text-navy">Student Login</h2>
+        <p class="text-xs text-slate-600 mt-1">Sign in from mobile, tablet, laptop, or desktop using your WhatsApp number.</p>
+      </div>
+      <form onsubmit="handleStudentLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">WhatsApp / Registered Phone</label>
+          <input id="loginPhone" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="0771234567" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">Password (5 chars)</label>
+          <input id="loginPass" type="password" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <button type="submit" class="w-full btn-grad text-white font-bold py-3 rounded-xl shadow">Sign In</button>
+      </form>
+    </section>
+
+    <!-- 4. STUDENT DASHBOARD -->
+    <section id="view-student" class="hidden space-y-6">
+      <div id="studentGate" class="bg-white rounded-2xl p-6 border border-blue-100 text-center space-y-3">
+        <p class="text-navy font-bold">Please log in as a student to access your dashboard.</p>
+        <button onclick="switchView('login')" class="btn-grad text-white text-sm font-semibold px-5 py-2.5 rounded-xl">Go to Student Login</button>
+      </div>
+
+      <div id="studentApp" class="hidden grid lg:grid-cols-12 gap-6">
+        <aside class="lg:col-span-3 bg-white rounded-2xl p-4 border border-blue-100 h-fit space-y-1">
+          <div id="studentMeta" class="p-3 rounded-xl bg-ice mb-3 text-xs space-y-1"></div>
+          <button onclick="setStudentTab('overview')" class="stab w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50">Overview</button>
+          <button onclick="setStudentTab('monthly-pack')" class="stab w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50">1. Monthly Pack</button>
+          <button onclick="setStudentTab('monthly-class')" class="stab w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50">2. Monthly Class</button>
+          <button onclick="setStudentTab('lesson-pack')" class="stab w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50">3. Lesson Pack</button>
+          <button onclick="setStudentTab('tute-pdf')" class="stab w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50">4. Tute PDF</button>
+          <button onclick="setStudentTab('papers')" class="stab w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50">5. Written Papers</button>
+          <button onclick="setStudentTab('profile')" class="stab w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50">6. My Profile</button>
+          <button onclick="setStudentTab('notifications')" class="stab w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50">7. Notifications</button>
+          <button onclick="logout()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-rose-700 hover:bg-rose-50 mt-2">Logout</button>
+        </aside>
+
+        <div id="studentContent" class="lg:col-span-9 space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- 5. ADMIN LOGIN -->
+    <section id="view-admin-login" class="hidden max-w-md mx-auto bg-white rounded-3xl p-7 border border-blue-100 shadow-sm space-y-5">
+      <div>
+        <h2 class="text-2xl font-extrabold text-navy">Admin Login</h2>
+        <p class="text-xs text-slate-600 mt-1">Separate teacher portal. Change default credentials after first login.</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">Admin Username</label>
+          <input id="adminUser" required value="admin" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">Password</label>
+          <input id="adminPass" type="password" required placeholder="ChangeMe@2027" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <button type="submit" class="w-full hero-grad text-white font-bold py-3 rounded-xl shadow">Open Admin Dashboard</button>
+      </form>
+    </section>
+
+    <!-- 6. ADMIN DASHBOARD -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-5 border border-blue-100">
+        <div>
+          <h2 class="text-xl font-extrabold text-navy">Admin Control Center</h2>
+          <p class="text-xs text-slate-500">Students, Registrations, Payment Approvals, Content Access &amp; Notifications</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="setAdminTab('stats')" class="px-3 py-2 rounded-lg bg-ice text-navy text-xs font-bold">Dashboard</button>
+          <button onclick="setAdminTab('students')" class="px-3 py-2 rounded-lg bg-ice text-navy text-xs font-bold">Students</button>
+          <button onclick="setAdminTab('payments')" class="px-3 py-2 rounded-lg bg-ice text-navy text-xs font-bold">Payments</button>
+          <button onclick="setAdminTab('papers')" class="px-3 py-2 rounded-lg bg-ice text-navy text-xs font-bold">Papers</button>
+          <button onclick="setAdminTab('notify')" class="px-3 py-2 rounded-lg bg-ice text-navy text-xs font-bold">Notify</button>
+          <button onclick="logout()" class="px-3 py-2 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">Logout</button>
+        </div>
+      </div>
+      <div id="adminContent" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <footer class="bg-navy text-blue-100 text-xs py-6 px-4 text-center">
+    BS – HASHAN RANASINGHE • Advanced Level Business Studies LMS • Sri Lanka
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'bs_hashan_lms_v1';
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const PDF_CATS = ['Smart Notes','Short Notes','Lesson Notes','Lesson Papers','Model Papers','MCQ Papers','Revision Notes','Answer Sheets','Additional Resources'];
+
+    function defaultState() {
+      return {
+        session: null, // { role: 'student'|'admin', id }
+        bank: { bankName: 'Bank of Ceylon', accountName: 'Hashan Ranasinghe', accountNumber: '8841203910', branch: 'Kegalle' },
+        students: [
+          { id: 'STU-2027-ON-1001', name: 'Nethmi Silva', guardian: 'Sunil Silva', address: 'Kandy Rd, Kegalle', whatsapp: '0771112233', phone2: '0711112233', classType: 'online', year: '2027', institute: null, pass: '12345', active: true }
+        ],
+        monthlyPacks: MONTHS.map((m, i) => ({
+          id: 'MP-' + (i + 1),
+          title: `${m} Monthly Pack`,
+          monthIndex: i + 1,
+          price: 2500,
+          description: `Complete ${m} theory & revision recordings with class PDFs.`
+        })),
+        lessonPacks: [
+          { id: 'LP-1', title: 'Unit 01 – Introduction to Business', price: 1800, description: 'Core concepts, evolution, and exam questions.' },
+          { id: 'LP-2', title: 'Unit 02 – Business Environment', price: 1800, description: 'Internal, external, PESTEL, and case studies.' },
+          { id: 'LP-3', title: 'Unit 03 – Business Management', price: 2000, description: 'Planning, organizing, leading, controlling.' },
+          { id: 'LP-4', title: 'Unit 04 – Marketing', price: 2000, description: 'Marketing mix, segmentation, research.' },
+          { id: 'LP-REV', title: 'Special & MCQ Revision Pack', price: 3200, description: 'Past paper drills and marking schemes.' }
+        ],
+        classes: [
+          { id: 'CL-1', month: 'January', title: 'Nature of Business & Stakeholders', date: '2027-01-10', year: '2027', ytId: 'dQw4w9WgXcQ', notes: 'Unit 01 handout' },
+          { id: 'CL-2', month: 'February', title: 'Macro Environment Analysis', date: '2027-02-14', year: '2028', ytId: 'dQw4w9WgXcQ', notes: 'Environment mind map' }
+        ],
+        pdfs: [
+          { id: 'PDF-1', title: 'Unit 01 Smart Notes', category: 'Smart Notes', year: '2027', downloadable: false },
+          { id: 'PDF-2', title: '2027 Term Model Paper 01', category: 'Model Papers', year: '2027', downloadable: true }
+        ],
+        payments: [], // { id, studentId, kind, packId, packTitle, amount, ref, receiptName, status, reason }
+        access: { 'STU-2027-ON-1001': ['MP-1'] },
+        papers: [], // { id, studentId, studentName, title, lesson, files, status, marks, comment }
+        notifications: [
+          { id: 'N-1', target: 'all', title: 'Welcome to BS – HASHAN RANASINGHE LMS', message: 'ආයුබෝවන්! Check Monthly Packs and Tute PDFs for your A/L batch.' }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let regMode = 'online';
+    let studentTab = 'overview';
+    let adminTab = 'stats';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch {
+        return defaultState();
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function switchView(view) {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      ['home','register','login','student','admin-login','admin'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+      updateBadge();
+      if (view === 'student') renderStudent();
+      if (view === 'admin') renderAdmin();
+    }
+
+    function updateBadge() {
+      const b = document.getElementById('sessionBadge');
+      if (!state.session) { b.textContent = 'Guest'; return; }
+      if (state.session.role === 'admin') { b.textContent = 'Admin'; return; }
+      const s = state.students.find(x => x.id === state.session.id);
+      b.textContent = s ? `${s.name} (${s.id})` : 'Student';
+    }
+
+    function setRegMode(mode) {
+      regMode = mode;
+      document.getElementById('mode-online').className = `p-4 rounded-2xl border-2 text-left ${mode === 'online' ? 'border-royal bg-blue-50' : 'border-slate-200 bg-white'}`;
+      document.getElementById('mode-physical').className = `p-4 rounded-2xl border-2 text-left ${mode === 'physical' ? 'border-royal bg-blue-50' : 'border-slate-200 bg-white'}`;
+      document.getElementById('onlineFields').classList.toggle('hidden', mode !== 'online');
+      document.getElementById('instituteWrap').classList.toggle('hidden', mode !== 'physical');
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('regPass').value;
+      const p2 = document.getElementById('regPass2').value;
+      if (p1 !== p2 || p1.length !== 5) return toast('Passwords must match and be exactly 5 characters.');
+
+      const whatsapp = document.getElementById('regWhatsapp').value.trim();
+      if (state.students.some(s => s.whatsapp === whatsapp)) return toast('WhatsApp number already registered.');
+
+      const year = document.getElementById('regYear').value;
+      const code = `BS-${year}-${regMode === 'online' ? 'ON' : 'PH'}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const student = {
+        id: code,
+        name: document.getElementById('regName').value.trim(),
+        guardian: regMode === 'online' ? document.getElementById('regParent').value.trim() : null,
+        phone2: regMode === 'online' ? document.getElementById('regPhone2').value.trim() : null,
+        address: regMode === 'online' ? document.getElementById('regAddress').value.trim() : null,
+        institute: regMode === 'physical' ? document.getElementById('regInstitute').value : null,
+        whatsapp,
+        classType: regMode,
+        year,
+        pass: p1,
+        active: true
+      };
+      state.students.push(student);
+      state.access[code] = [];
+      state.notifications.unshift({ id: 'N-' + Date.now(), target: code, title: 'Registration Successful', message: `Welcome ${student.name}! Your Student ID is ${code}.` });
+      saveState();
+
+      const res = document.getElementById('regResult');
+      res.classList.remove('hidden');
+      res.innerHTML = `<strong>Registration Complete!</strong> Student ID: <code>${code}</code> • Year: ${year} • Type: ${regMode.toUpperCase()}${student.institute ? ' (' + student.institute + ')' : ''}.`;
+      toast('Student registered!');
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById('loginPhone').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const s = state.students.find(x => x.whatsapp === phone && x.pass === pass);
+      if (!s) return toast('Invalid WhatsApp number or password.');
+      if (!s.active) return toast('Account is deactivated. Contact Hashan Ranasinghe.');
+      state.session = { role: 'student', id: s.id };
+      saveState();
+      switchView('student');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('adminUser').value.trim();
+      const p = document.getElementById('adminPass').value;
+      if (u === 'admin' && p === 'ChangeMe@2027') {
+        state.session = { role: 'admin', id: 'ADMIN' };
+        saveState();
+        switchView('admin');
+      } else {
+        toast('Invalid admin credentials.');
+      }
+    }
+
+    function logout() {
+      state.session = null;
+      saveState();
+      switchView('home');
+      toast('Logged out.');
+    }
+
+    function currentStudent() {
+      if (!state.session || state.session.role !== 'student') return null;
+      return state.students.find(s => s.id === state.session.id) || null;
+    }
+
+    function setStudentTab(tab) { studentTab = tab; renderStudent(); }
+
+    function renderStudent() {
+      const s = currentStudent();
+      const gate = document.getElementById('studentGate');
+      const app = document.getElementById('studentApp');
+      if (!s || !s.active) { gate.classList.remove('hidden'); app.classList.add('hidden'); return; }
+      gate.classList.add('hidden'); app.classList.remove('hidden');
+
+      document.getElementById('studentMeta').innerHTML = `
+        <div class="font-bold text-navy">${s.name}</div>
+        <div>ID: <code>${s.id}</code></div>
+        <div>A/L ${s.year} • ${s.classType.toUpperCase()}</div>
+        ${s.institute ? `<div>Institute: ${s.institute}</div>` : ''}
+      `;
+
+      const unlocked = state.access[s.id] || [];
+      const myPayments = state.payments.filter(p => p.studentId === s.id);
+      const myPapers = state.papers.filter(p => p.studentId === s.id);
+      const myNotifs = state.notifications.filter(n => n.target === 'all' || n.target === s.id || n.target === s.year);
+      const el = document.getElementById('studentContent');
+
+      if (studentTab === 'overview') {
+        el.innerHTML = `
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-blue-100"><div class="text-xs text-slate-500">Unlocked Packs</div><div class="text-2xl font-extrabold text-navy mt-1">${unlocked.length}</div></div>
+            <div class="bg-white p-5 rounded-2xl border border-blue-100"><div class="text-xs text-slate-500">Payments</div><div class="text-2xl font-extrabold text-royal mt-1">${myPayments.length}</div></div>
+            <div class="bg-white p-5 rounded-2xl border border-blue-100"><div class="text-xs text-slate-500">Written Papers</div><div class="text-2xl font-extrabold text-navy mt-1">${myPapers.length}</div></div>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-blue-100 space-y-2">
+            <h3 class="font-bold text-navy">Recent Notifications</h3>
+            ${myNotifs.map(n => `<div class="p-3 rounded-xl bg-ice text-sm"><strong>${n.title}:</strong> ${n.message}</div>`).join('')}
+          </div>`;
+      } else if (studentTab === 'monthly-pack' || studentTab === 'lesson-pack') {
+        const isMonthly = studentTab === 'monthly-pack';
+        const list = isMonthly ? state.monthlyPacks : state.lessonPacks;
+        el.innerHTML = `
+          <div class="bg-white p-5 rounded-2xl border border-blue-100 text-xs text-navy">
+            <strong>Bank Details:</strong> ${state.bank.bankName} • ${state.bank.accountName} • A/C: <code>${state.bank.accountNumber}</code> (${state.bank.branch})
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            ${list.map(pack => {
+              const isUnlocked = unlocked.includes(pack.id);
+              const latest = myPayments.find(p => p.packId === pack.id);
+              return `
+                <div class="bg-white p-5 rounded-2xl border border-blue-100 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <h4 class="font-bold text-navy">${pack.title}</h4>
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isUnlocked ? 'bg-emerald-100 text-emerald-800' : latest ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-royal'}">
+                        ${isUnlocked ? 'Unlocked' : latest ? latest.status.toUpperCase() : 'Locked'}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1">${pack.description}</p>
+                    <div class="text-sm font-extrabold text-royal mt-2">LKR ${pack.price.toLocaleString()}</div>
+                    ${latest && latest.status === 'rejected' ? `<div class="text-xs text-rose-700 mt-1">Rejected: ${latest.reason || 'Check receipt'}</div>` : ''}
+                  </div>
+                  ${isUnlocked ? '<div class="text-xs font-semibold text-emerald-700">✓ Recordings &amp; materials unlocked</div>' : `
+                    <form onsubmit="submitPayment(event, '${isMonthly ? 'monthly_pack' : 'lesson_pack'}', '${pack.id}', '${pack.title.replace(/'/g, '')}')" class="space-y-2 border-t pt-3">
+                      <input name="amount" type="number" required value="${pack.price}" class="w-full rounded-lg border px-2.5 py-1.5 text-xs" placeholder="Amount (LKR)" />
+                      <input name="ref" required class="w-full rounded-lg border px-2.5 py-1.5 text-xs" placeholder="Bank Reference / Slip No." />
+                      <input name="file" type="file" accept=".jpg,.jpeg,.png,.pdf" required class="w-full text-xs" />
+                      <button class="w-full btn-grad text-white text-xs font-bold py-2 rounded-lg">Submit Receipt</button>
+                    </form>`}
+                </div>`;
+            }).join('')}
+          </div>`;
+      } else if (studentTab === 'monthly-class') {
+        el.innerHTML = `<div class="space-y-4">${state.classes.map(c => `
+          <div class="bg-white p-5 rounded-2xl border border-blue-100 space-y-3">
+            <div class="flex justify-between items-center">
+              <div><h4 class="font-bold text-navy">${c.title}</h4><div class="text-xs text-slate-500">${c.month} • ${c.date} • A/L ${c.year}</div></div>
+              <span class="text-xs bg-ice text-royal font-semibold px-2.5 py-1 rounded-full">${c.notes}</span>
+            </div>
+            <div class="aspect-video rounded-xl overflow-hidden bg-slate-900">
+              <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${c.ytId}?rel=0&modestbranding=1" title="${c.title}" allowfullscreen></iframe>
+            </div>
+          </div>`).join('')}</div>`;
+      } else if (studentTab === 'tute-pdf') {
+        el.innerHTML = `
+          <div class="bg-white p-5 rounded-2xl border border-blue-100 space-y-3">
+            <h3 class="font-bold text-navy">Tute PDF Library</h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${state.pdfs.map(p => `
+                <div class="p-4 rounded-xl bg-ice border border-blue-100 flex items-center justify-between">
+                  <div><div class="font-bold text-sm text-navy">${p.title}</div><div class="text-xs text-slate-600">${p.category} • A/L ${p.year}</div></div>
+                  <button onclick="toast('${p.downloadable ? 'Downloading PDF...' : 'View-only mode enabled by Admin'}')" class="px-3 py-1.5 rounded-lg bg-white border text-xs font-semibold text-royal">
+                    ${p.downloadable ? 'Download' : 'Open Viewer'}
+                  </button>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      } else if (studentTab === 'papers') {
+        el.innerHTML = `
+          <form onsubmit="submitPaper(event)" class="bg-white p-5 rounded-2xl border border-blue-100 space-y-3">
+            <h3 class="font-bold text-navy">Submit Written Paper</h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="paperTitle" required class="rounded-xl border px-3 py-2 text-sm" placeholder="Paper Title (e.g., Model Paper 02)" />
+              <input id="paperLesson" required class="rounded-xl border px-3 py-2 text-sm" placeholder="Lesson / Unit Reference" />
+            </div>
+            <input id="paperFiles" type="file" accept=".jpg,.jpeg,.png,.pdf" multiple required class="text-xs" />
+            <button class="btn-grad text-white text-sm font-bold px-5 py-2.5 rounded-xl">Submit Answers</button>
+          </form>
+          <div class="bg-white p-5 rounded-2xl border border-blue-100 space-y-2">
+            <h4 class="font-bold text-navy text-sm">My Submissions (Private)</h4>
+            ${myPapers.length ? myPapers.map(p => `<div class="p-3 rounded-xl bg-ice text-xs flex justify-between"><span><strong>${p.title}</strong> — ${p.status}</span><span>Marks: ${p.marks ?? 'Pending'} ${p.comment ? '• ' + p.comment : ''}</span></div>`).join('') : '<p class="text-xs text-slate-500">No submissions yet.</p>'}
+          </div>`;
+      } else if (studentTab === 'profile') {
+        el.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-blue-100 text-sm space-y-1">
+          <h3 class="font-bold text-navy text-base mb-2">My Profile</h3>
+          <div>Name: <strong>${s.name}</strong></div>
+          <div>Student ID: <code>${s.id}</code></div>
+          <div>WhatsApp: ${s.whatsapp}</div>
+          <div>Class: ${s.classType.toUpperCase()} (A/L ${s.year})</div>
+          ${s.institute ? `<div>Institute: ${s.institute}</div>` : ''}
+        </div>`;
+      } else if (studentTab === 'notifications') {
+        el.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-blue-100 space-y-2">
+          <h3 class="font-bold text-navy">Notifications</h3>
+          ${myNotifs.map(n => `<div class="p-3 rounded-xl bg-ice text-sm"><strong>${n.title}</strong><div class="text-xs text-slate-600">${n.message}</div></div>`).join('')}
+        </div>`;
+      }
+    }
+
+    function submitPayment(e, kind, packId, packTitle) {
+      e.preventDefault();
+      const s = currentStudent();
+      if (!s) return;
+      const fd = new FormData(e.target);
+      const file = fd.get('file');
+      state.payments.unshift({
+        id: 'PAY-' + Date.now(),
+        studentId: s.id,
+        kind, packId, packTitle,
+        amount: Number(fd.get('amount')),
+        ref: String(fd.get('ref')),
+        receiptName: file ? file.name : 'receipt',
+        status: 'pending',
+        reason: ''
+      });
+      state.notifications.unshift({ id: 'N-' + Date.now(), target: s.id, title: 'Payment Submitted', message: `Receipt for ${packTitle} is pending admin approval.` });
+      saveState();
+      toast('Payment receipt submitted for approval.');
+      renderStudent();
+    }
+
+    function submitPaper(e) {
+      e.preventDefault();
+      const s = currentStudent();
+      if (!s) return;
+      const files = Array.from(document.getElementById('paperFiles').files || []).map(f => f.name);
+      state.papers.unshift({
+        id: 'WP-' + Date.now(),
+        studentId: s.id,
+        studentName: s.name,
+        title: document.getElementById('paperTitle').value.trim(),
+        lesson: document.getElementById('paperLesson').value.trim(),
+        files,
+        status: 'submitted',
+        marks: null,
+        comment: ''
+      });
+      saveState();
+      toast('Written paper submitted.');
+      renderStudent();
+    }
+
+    function setAdminTab(tab) { adminTab = tab; renderAdmin(); }
+
+    function renderAdmin() {
+      if (!state.session || state.session.role !== 'admin') return switchView('admin-login');
+      const el = document.getElementById('adminContent');
+      const online = state.students.filter(s => s.classType === 'online').length;
+      const physical = state.students.filter(s => s.classType === 'physical').length;
+      const pendingPay = state.payments.filter(p => p.status === 'pending').length;
+
+      if (adminTab === 'stats') {
+        el.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-blue-100"><div class="text-xs text-slate-500">Total Students</div><div class="text-2xl font-extrabold text-navy">${state.students.length}</div></div>
+          <div class="bg-white p-5 rounded-2xl border border-blue-100"><div class="text-xs text-slate-500">Online / Physical</div><div class="text-2xl font-extrabold text-royal">${online} / ${physical}</div></div>
+          <div class="bg-white p-5 rounded-2xl border border-blue-100"><div class="text-xs text-slate-500">Pending Payments</div><div class="text-2xl font-extrabold text-amber-600">${pendingPay}</div></div>
+          <div class="bg-white p-5 rounded-2xl border border-blue-100"><div class="text-xs text-slate-500">Written Papers</div><div class="text-2xl font-extrabold text-navy">${state.papers.length}</div></div>
+        </div>`;
+      } else if (adminTab === 'students') {
+        el.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-blue-100 overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead><tr class="border-b text-navy"><th>ID</th><th>Name</th><th>WhatsApp</th><th>Type</th><th>Year</th><th>Institute</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>${state.students.map(s => `<tr class="border-b">
+              <td class="py-2"><code>${s.id}</code></td><td>${s.name}</td><td>${s.whatsapp}</td><td>${s.classType}</td><td>${s.year}</td><td>${s.institute || '-'}</td>
+              <td>${s.active ? 'Active' : 'Inactive'}</td>
+              <td><button onclick="toggleStudent('${s.id}')" class="px-2 py-1 rounded bg-ice text-royal font-bold">${s.active ? 'Deactivate' : 'Activate'}</button></td>
+            </tr>`).join('')}</tbody>
+          </table>
+        </div>`;
+      } else if (adminTab === 'payments') {
+        el.innerHTML = `<div class="space-y-3">${state.payments.length ? state.payments.map(p => `
+          <div class="bg-white p-4 rounded-2xl border border-blue-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div><strong>${p.studentId}</strong> • ${p.packTitle} • LKR ${p.amount} • Ref: <code>${p.ref}</code> • File: ${p.receiptName} • <strong>${p.status.toUpperCase()}</strong></div>
+            <div class="flex gap-2">
+              <button onclick="decidePayment('${p.id}','approved')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Approve &amp; Unlock</button>
+              <button onclick="decidePayment('${p.id}','rejected')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold">Reject</button>
+            </div>
+          </div>`).join('') : '<div class="bg-white p-5 rounded-2xl text-xs text-slate-500">No payment requests yet.</div>'}</div>`;
+      } else if (adminTab === 'papers') {
+        el.innerHTML = `<div class="space-y-3">${state.papers.length ? state.papers.map(p => `
+          <div class="bg-white p-4 rounded-2xl border border-blue-100 text-xs space-y-2">
+            <div><strong>${p.studentName}</strong> (${p.studentId}) • ${p.title} • Files: ${p.files.join(', ') || 'None'} • Status: ${p.status}</div>
+            <div class="flex flex-wrap gap-2">
+              <input id="m-${p.id}" placeholder="Marks" value="${p.marks ?? ''}" class="border rounded px-2 py-1 w-24" />
+              <input id="c-${p.id}" placeholder="Feedback comment" value="${p.comment ?? ''}" class="border rounded px-2 py-1 flex-1" />
+              <button onclick="markPaper('${p.id}')" class="btn-grad text-white px-3 py-1.5 rounded-lg font-bold">Save Marks</button>
+            </div>
+          </div>`).join('') : '<div class="bg-white p-5 rounded-2xl text-xs text-slate-500">No written papers submitted.</div>'}</div>`;
+      } else if (adminTab === 'notify') {
+        el.innerHTML = `<form onsubmit="sendNotice(event)" class="bg-white p-5 rounded-2xl border border-blue-100 space-y-3 max-w-xl">
+          <h3 class="font-bold text-navy text-sm">Send Announcement</h3>
+          <select id="nTarget" class="w-full border rounded-xl px-3 py-2 text-sm">
+            <option value="all">All Students</option>
+            <option value="2027">2027 Students</option>
+            <option value="2028">2028 Students</option>
+            <option value="2029">2029 Students</option>
+          </select>
+          <input id="nTitle" required class="w-full border rounded-xl px-3 py-2 text-sm" placeholder="Notification Title" />
+          <textarea id="nMsg" required class="w-full border rounded-xl px-3 py-2 text-sm" placeholder="Message (English / සිංහල)"></textarea>
+          <button class="btn-grad text-white text-sm font-bold px-4 py-2 rounded-xl">Send Notification</button>
+        </form>`;
+      }
+    }
+
+    function toggleStudent(id) {
+      const s = state.students.find(x => x.id === id);
+      if (s) { s.active = !s.active; saveState(); renderAdmin(); }
+    }
+
+    function decidePayment(id, status) {
+      const p = state.payments.find(x => x.id === id);
+      if (!p) return;
+      p.status = status;
+      if (status === 'approved') {
+        state.access[p.studentId] = Array.from(new Set([...(state.access[p.studentId] || []), p.packId]));
+        state.notifications.unshift({ id: 'N-' + Date.now(), target: p.studentId, title: 'Payment Approved', message: `${p.packTitle} is now unlocked!` });
+      } else {
+        p.reason = prompt('Rejection reason for student:') || 'Invalid receipt';
+        state.notifications.unshift({ id: 'N-' + Date.now(), target: p.studentId, title: 'Payment Rejected', message: `${p.packTitle}: ${p.reason}` });
+      }
+      saveState();
+      toast(`Payment ${status}.`);
+      renderAdmin();
+    }
+
+    function markPaper(id) {
+      const p = state.papers.find(x => x.id === id);
+      if (!p) return;
+      p.marks = document.getElementById('m-' + id).value;
+      p.comment = document.getElementById('c-' + id).value;
+      p.status = 'marked';
+      state.notifications.unshift({ id: 'N-' + Date.now(), target: p.studentId, title: 'Written Paper Marked', message: `${p.title} received marks: ${p.marks}` });
+      saveState();
+      toast('Marks saved.');
+      renderAdmin();
+    }
+
+    function sendNotice(e) {
+      e.preventDefault();
+      state.notifications.unshift({
+        id: 'N-' + Date.now(),
+        target: document.getElementById('nTarget').value,
+        title: document.getElementById('nTitle').value.trim(),
+        message: document.getElementById('nMsg').value.trim()
+      });
+      saveState();
+      toast('Announcement sent.');
+      e.target.reset();
+    }
+
+    updateBadge();
+  </script>
+</body>
+</html>
